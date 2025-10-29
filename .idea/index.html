@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给你的小浪漫</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden; /* 隐藏溢出的爱心 */
+            background: #0a0a1a; /* 深色背景模拟星空 */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 星空背景动画 */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        /* 告白主标题 */
+        .title {
+            font-size: 48px;
+            color: #ffc0cb;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeUp 2s forwards 1s; /* 1秒后渐显上移 */
+            z-index: 10;
+            text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4;
+        }
+
+        /* 告白内容 */
+        .content {
+            font-size: 24px;
+            color: #fff;
+            text-align: center;
+            max-width: 80%;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeIn 3s forwards 3s; /* 3秒后渐显 */
+            z-index: 10;
+        }
+
+        /* 爱心动画 */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4757;
+            transform: rotate(45deg);
+            animation: fall linear forwards;
+            opacity: 0.8;
+            z-index: 5;
+        }
+
+        .heart::before, .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff4757;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: -10px;
+        }
+
+        /* 动画关键帧 */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fall {
+            to {
+                transform: rotate(45deg) translateY(100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- 星空背景 -->
+<div class="stars"></div>
+
+<!-- 告白文字 -->
+<h1 class="title">遇见你，是银河赠我的糖</h1>
+<div class="content">
+    想和你一起看遍四季的风景<br>
+    想在清晨为你煮一杯热咖啡<br>
+    想牵着你的手，从心动到古稀<br>
+    你愿意...让我成为你故事里的主角吗？
+</div>
+
+<script>
+    // 生成随机星空
+    function createStars() {
+        const stars = document.querySelector('.stars');
+        const count = 200; // 星星数量
+        for (let i = 0; i < count; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            // 随机位置和大小
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.width = `${Math.random() * 2 + 1}px`;
+            star.style.height = star.style.width;
+            // 随机闪烁延迟
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            stars.appendChild(star);
+        }
+    }
+
+    // 生成飘落的爱心
+    function createHearts() {
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            // 随机水平位置和大小
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.top = '-50px';
+            const size = Math.random() * 15 + 10;
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.animationDuration = `${Math.random() * 5 + 3}s`; // 下落时间
+            document.body.appendChild(heart);
+
+            // 移除消失的爱心（避免内存占用）
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }, 300); // 每300ms生成一个爱心
+    }
+
+    // 页面加载完成后启动动画
+    window.onload = () => {
+        createStars();
+        createHearts();
+    };
+</script>
+</body>
+</html>
